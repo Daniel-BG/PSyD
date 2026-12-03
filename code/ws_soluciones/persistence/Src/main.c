@@ -232,6 +232,7 @@ int main(void)
 			/* Show Green Square */
 			showSquare(last_x, last_y, 5, LCD_COLOR_GREEN);
 			Flash_SaveTouch(last_x, last_y);
+			Delay_ms(1000);
 		}
 	}
 }

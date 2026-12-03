@@ -64,7 +64,15 @@ int main(void) {
     uint16_t synth_touch_y = 0;
     uint32_t last_telemetry_tick = 0;
 
-    if (!ESP01S_Init(&esp01s, UART5) || !ESP01S_ConnectWiFi(&esp01s) || !ESP01S_StartMQTT(&esp01s)) {
+    if (!ESP01S_StartMQTT(&esp01s)) {
+        Debug_Printf("[SYSTEM ERROR] ESP01S Initialization failed!\r\n");
+        while (1);
+    }
+    if (!ESP01S_ConnectWiFi(&esp01s)) {
+        Debug_Printf("[SYSTEM ERROR] ESP01S Connect to WiFi failed!\r\n");
+        while (1);
+    }
+    if (!ESP01S_StartMQTT(&esp01s)) {
         Debug_Printf("[SYSTEM ERROR] MQTT Passthrough setup failed!\r\n");
         while (1);
     }
