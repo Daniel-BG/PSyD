@@ -73,8 +73,8 @@
             \begin{solution}
                 \begin{lstlisting}
                     static inline void set_byte(uint32_t * value, uint32_t byte_index, uint8_t byte_value) {
-                        *value &= ~(0xff << (byte_index * 8));
-                        *value &= (((uint32_t) byte_value & 0xff) << (byte_index * 8));
+                        *value &= ~((uint32_t) 0xff << (byte_index * 8));
+                        *value |=  ((uint32_t) byte_value << (byte_index * 8));
                     }
                 \end{lstlisting}               
             \end{solution}
@@ -97,6 +97,7 @@
                         volatile uint32_t DR;
                         volatile uint32_t IDR;
                         volatile uint32_t CR;
+                        volatile uint32_t RESERVED;
                         volatile uint32_t INIT;
                         volatile uint32_t POL;
                     } CRC_TypeDef;
